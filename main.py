@@ -43,5 +43,8 @@ agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
 query = input("What can i help you research? ")
 raw_response = agent_executor.invoke({"query": query})
 
-structured_response = parser.parse(raw_response.get("output")[0]["text"])
-print(structured_response)
+try:
+    structured_response = parser.parse(raw_response.get("output")[0]["text"])
+    print(structured_response)
+except Exception as e:
+    print("Error parsing response", e, "\nRaw Response - ", raw_response)
